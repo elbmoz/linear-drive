@@ -1,13 +1,61 @@
-# linear-drive
+# 叶菜洁净打包一体机直线执行机构
 
-`linear-drive` is the linear actuator subsystem for a leafy vegetable cleaning and packaging machine project.
+本仓库为机创比赛项目“叶菜洁净打包一体机”中的直线执行机构子项目，主要展示本人负责的机械结构设计与配套控制部分。
 
-## Contents
+该机构面向叶菜黄叶视觉识别后的自动处理流程，接收识别结果后完成末端执行器的平面移动、升降抓取与转运动作，用于吸取并处理黄叶。
 
-- `line-model/`: SolidWorks assembly and part files for the XY synchronous-belt mechanism, Z-axis screw module, and suction end effector.
-- `line-code/`: STM32F103-based motion control firmware with STM32CubeMX and Keil project files.
+## 项目关键词
 
-## Notes
+机械设计、SolidWorks、铝型材结构、同步带传动、丝杠升降、步进电机、联轴器、吸盘末端执行器、STM32 控制
 
-- The repository keeps project source files and mechanical models.
-- Local Keil build outputs and user-specific IDE settings are ignored through `.gitignore`.
+## 项目背景
+
+叶菜洁净打包一体机面向叶菜清洗、分拣与打包场景设计。本人负责的部分是黄叶处理执行机构，即在视觉系统识别出黄叶位置后，通过三轴直线机构驱动吸盘末端执行器完成目标叶片的吸取与处理。
+
+## 本人负责内容
+
+- 负责 X-Y-Z 三轴直线执行机构方案设计与整体结构搭建
+- 基于铝型材完成机构主体框架设计，兼顾安装便利性与结构稳定性
+- XY 轴采用同步带传动与步进电机驱动，实现平面快速定位
+- Z 轴采用丝杠升降结构，实现末端执行器精确上下运动
+- 末端采用吸盘式执行器，用于黄叶吸取与转运
+- 完成同步轮、联轴器、电机支架、滑车等关键零部件选型与 SolidWorks 三维建模
+- 参与机构装配、干涉检查及整机联调
+- 配合 STM32 控制程序完成运动执行与基础动作控制
+
+## 机械方案简介
+
+### 1. 平面运动机构
+
+X、Y 轴采用铝型材框架配合同步带传动方案，使用步进电机作为驱动源。该方案结构相对轻量，便于布置，能够满足黄叶处理过程中对平面范围覆盖和快速往复运动的需求。
+
+### 2. 升降执行机构
+
+Z 轴采用丝杠传动结构，主要负责吸盘末端执行器的上下移动，以保证抓取过程中的定位准确性和动作稳定性。
+
+### 3. 末端执行器
+
+末端执行器采用吸盘方案，用于对目标叶片进行吸附与转移，适合叶菜类目标质量轻、表面相对柔软的工况特点。
+
+## 仓库内容说明
+
+- `line-model/`
+  直线机构的 SolidWorks 装配体与零件模型，包含铝型材结构、同步带相关部件、步进电机安装件及部分末端结构文件。
+- `line-code/`
+  基于 STM32F103 的运动控制程序，包含 STM32CubeMX 工程文件与 Keil 工程文件，用于执行机构的基础运动控制与联调。
+
+## 使用的软件与工具
+
+- SolidWorks
+- STM32CubeMX
+- Keil MDK
+
+## 说明
+
+- 本仓库主要用于展示本人负责的直线执行机构部分，并非整台设备的完整全部资料。
+- 整机中的视觉识别、清洗、输送与包装等其他模块未在本仓库中完整展开。
+- 若需查看机械结构，可重点打开 `line-model/` 中的装配体文件。
+
+## 简历描述参考
+
+叶菜洁净打包一体机直线执行机构设计：负责机创比赛项目中黄叶视觉识别后处理执行机构的方案设计，基于铝型材搭建 X-Y-Z 三轴直线机构，XY 轴采用同步带传动与步进电机驱动，Z 轴采用丝杠升降结构，末端集成吸盘式执行器完成黄叶吸取与转运；完成关键零部件选型、SolidWorks 三维建模、装配干涉检查及整机联调，并配合 STM32 控制程序完成机构动作验证。
