@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+
+# Keil/uVision user settings
+*.uvguix.*
+*.uvoptx
+
+# Keil build outputs
+*.axf
+*.crf
+*.d
+*.dep
+*.elf
+*.hex
+*.htm
+*.lnp
+*.lst
+*.map
+*.o
+*.sct
+
+# Generated debug config/output folders
+line-code/MDK-ARM/DebugConfig/
+line-code/MDK-ARM/line/
